@@ -1,26 +1,18 @@
 package com.bytechef.ee.embedded.configuration.public_.web.rest.model;
 
-import java.net.URI;
 import java.util.Objects;
-import com.bytechef.ee.embedded.configuration.public_.web.rest.model.ConnectionConfigModel;
-import com.bytechef.ee.embedded.configuration.public_.web.rest.model.CredentialStatusModel;
-import com.bytechef.ee.embedded.configuration.public_.web.rest.model.WorkflowModel;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-import com.fasterxml.jackson.annotation.JsonValue;
+
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import org.springframework.lang.Nullable;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.time.OffsetDateTime;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
-import java.util.*;
 import jakarta.annotation.Generated;
 
 /**
@@ -47,7 +39,7 @@ public class IntegrationModel {
 
   private Boolean multipleInstances = false;
 
-  private @Nullable String title;
+  private @Nullable String name;
 
   private @Nullable ConnectionConfigModel connectionConfig;
 
@@ -78,7 +70,7 @@ public class IntegrationModel {
    * The name of the integration's component.
    * @return componentName
    */
-  @NotNull 
+  @NotNull
   @Schema(name = "componentName", description = "The name of the integration's component.", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("componentName")
   public String getComponentName() {
@@ -98,7 +90,7 @@ public class IntegrationModel {
    * Get credentialStatus
    * @return credentialStatus
    */
-  @NotNull @Valid 
+  @NotNull @Valid
   @Schema(name = "credentialStatus", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("credentialStatus")
   public CredentialStatusModel getCredentialStatus() {
@@ -118,7 +110,7 @@ public class IntegrationModel {
    * The description of a project.
    * @return description
    */
-  
+
   @Schema(name = "description", description = "The description of a project.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("description")
   public String getDescription() {
@@ -138,7 +130,7 @@ public class IntegrationModel {
    * If an integration is enabled or not
    * @return enabled
    */
-  @NotNull 
+  @NotNull
   @Schema(name = "enabled", description = "If an integration is enabled or not", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("enabled")
   public Boolean getEnabled() {
@@ -158,7 +150,7 @@ public class IntegrationModel {
    * The icon.
    * @return icon
    */
-  @NotNull 
+  @NotNull
   @Schema(name = "icon", description = "The icon.", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("icon")
   public String getIcon() {
@@ -178,7 +170,7 @@ public class IntegrationModel {
    * The id of an integration.
    * @return id
    */
-  
+
   @Schema(name = "id", description = "The id of an integration.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("id")
   public Long getId() {
@@ -198,7 +190,7 @@ public class IntegrationModel {
    * The version of an integration.
    * @return integrationVersion
    */
-  
+
   @Schema(name = "integrationVersion", description = "The version of an integration.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("integrationVersion")
   public Integer getIntegrationVersion() {
@@ -218,7 +210,7 @@ public class IntegrationModel {
    * If multiple instances of an integration are allowed or not.
    * @return multipleInstances
    */
-  @NotNull 
+  @NotNull
   @Schema(name = "multipleInstances", description = "If multiple instances of an integration are allowed or not.", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("multipleInstances")
   public Boolean getMultipleInstances() {
@@ -229,8 +221,8 @@ public class IntegrationModel {
     this.multipleInstances = multipleInstances;
   }
 
-  public IntegrationModel title(String title) {
-    this.title = title;
+  public IntegrationModel name(String title) {
+    this.name = title;
     return this;
   }
 
@@ -238,15 +230,15 @@ public class IntegrationModel {
    * The title of the integration's component.
    * @return title
    */
-  
+
   @Schema(name = "title", description = "The title of the integration's component.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("title")
-  public String getTitle() {
-    return title;
+  public String getName() {
+    return name;
   }
 
-  public void setTitle(String title) {
-    this.title = title;
+  public void setName(String name) {
+    this.name = name;
   }
 
   public IntegrationModel connectionConfig(ConnectionConfigModel connectionConfig) {
@@ -258,7 +250,7 @@ public class IntegrationModel {
    * Get connectionConfig
    * @return connectionConfig
    */
-  @Valid 
+  @Valid
   @Schema(name = "connectionConfig", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("connectionConfig")
   public ConnectionConfigModel getConnectionConfig() {
@@ -286,7 +278,7 @@ public class IntegrationModel {
    * The list of workflows.
    * @return workflows
    */
-  @Valid 
+  @Valid
   @Schema(name = "workflows", description = "The list of workflows.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("workflows")
   public List<@Valid WorkflowModel> getWorkflows() {
@@ -314,14 +306,14 @@ public class IntegrationModel {
         Objects.equals(this.id, integration.id) &&
         Objects.equals(this.integrationVersion, integration.integrationVersion) &&
         Objects.equals(this.multipleInstances, integration.multipleInstances) &&
-        Objects.equals(this.title, integration.title) &&
+        Objects.equals(this.name, integration.name) &&
         Objects.equals(this.connectionConfig, integration.connectionConfig) &&
         Objects.equals(this.workflows, integration.workflows);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(componentName, credentialStatus, description, enabled, icon, id, integrationVersion, multipleInstances, title, connectionConfig, workflows);
+    return Objects.hash(componentName, credentialStatus, description, enabled, icon, id, integrationVersion, multipleInstances, name, connectionConfig, workflows);
   }
 
   @Override
@@ -336,7 +328,7 @@ public class IntegrationModel {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    integrationVersion: ").append(toIndentedString(integrationVersion)).append("\n");
     sb.append("    multipleInstances: ").append(toIndentedString(multipleInstances)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    title: ").append(toIndentedString(name)).append("\n");
     sb.append("    connectionConfig: ").append(toIndentedString(connectionConfig)).append("\n");
     sb.append("    workflows: ").append(toIndentedString(workflows)).append("\n");
     sb.append("}");
