@@ -16,7 +16,7 @@ import java.util.List;
  *
  * @author Ivica Cardic
  */
-public interface ConnectUserProjectFacade {
+public interface ConnectedUserProjectFacade {
 
     String createProjectWorkflow(
         String externalUserId, String definition, Environment environment);

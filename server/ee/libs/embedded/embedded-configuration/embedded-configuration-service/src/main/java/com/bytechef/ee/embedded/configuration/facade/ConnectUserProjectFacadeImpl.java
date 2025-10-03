@@ -60,7 +60,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
-public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
+public class ConnectUserProjectFacadeImpl implements ConnectedUserProjectFacade {
 
     private static final String DEFAULT_DEFINITION = """
         {

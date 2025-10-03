@@ -9,7 +9,7 @@ package com.bytechef.ee.embedded.configuration.web.rest;
 
 import com.bytechef.atlas.coordinator.annotation.ConditionalOnCoordinator;
 import com.bytechef.commons.util.OptionalUtils;
-import com.bytechef.ee.embedded.configuration.facade.ConnectUserProjectFacade;
+import com.bytechef.ee.embedded.configuration.facade.ConnectedUserProjectFacade;
 import com.bytechef.ee.embedded.configuration.web.rest.model.ConnectedUserProjectWorkflowModel;
 import com.bytechef.ee.embedded.configuration.web.rest.model.EnvironmentModel;
 import com.bytechef.ee.embedded.configuration.web.rest.model.PublishConnectedUserProjectWorkflowRequestModel;
@@ -32,12 +32,12 @@ import org.springframework.web.bind.annotation.RestController;
 @ConditionalOnCoordinator
 public class ConnectedUserProjectWorkflowApiController implements ConnectedUserProjectWorkflowApi {
 
-    private final ConnectUserProjectFacade connectUserProjectFacade;
+    private final ConnectedUserProjectFacade connectUserProjectFacade;
     private final ConversionService conversionService;
 
     @SuppressFBWarnings("EI")
     public ConnectedUserProjectWorkflowApiController(
-        ConnectUserProjectFacade connectUserProjectFacade, ConversionService conversionService) {
+            ConnectedUserProjectFacade connectUserProjectFacade, ConversionService conversionService) {
 
         this.connectUserProjectFacade = connectUserProjectFacade;
         this.conversionService = conversionService;
