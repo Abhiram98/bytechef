@@ -18,7 +18,7 @@ package com.bytechef.platform.configuration.web.graphql;
 
 import com.bytechef.atlas.coordinator.annotation.ConditionalOnCoordinator;
 import com.bytechef.platform.configuration.domain.McpTool;
-import com.bytechef.platform.configuration.service.McpActionService;
+import com.bytechef.platform.configuration.service.McpToolService;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.List;
 import org.springframework.graphql.data.method.annotation.Argument;
@@ -34,26 +34,26 @@ import org.springframework.stereotype.Controller;
 @ConditionalOnCoordinator
 public class McpActionGraphQlController {
 
-    private final McpActionService mcpActionService;
+    private final McpToolService mcpActionService;
 
     @SuppressFBWarnings("EI")
-    public McpActionGraphQlController(McpActionService mcpActionService) {
+    public McpActionGraphQlController(McpToolService mcpActionService) {
         this.mcpActionService = mcpActionService;
     }
 
     @QueryMapping
     public McpTool mcpAction(@Argument long id) {
-        return mcpActionService.fetchMcpAction(id)
+        return mcpActionService.fetchMcpTool(id)
             .orElse(null);
     }
 
     @QueryMapping
     public List<McpTool> mcpActions() {
-        return mcpActionService.getMcpActions();
+        return mcpActionService.getMcpTools();
     }
 
     @QueryMapping
     public List<McpTool> mcpActionsByComponentId(@Argument long mcpComponentId) {
-        return mcpActionService.getMcpActionsByComponentId(mcpComponentId);
+        return mcpActionService.getMcpToolsByComponentId(mcpComponentId);
     }
 }

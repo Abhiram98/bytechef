@@ -25,13 +25,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implementation of the {@link McpActionService} interface.
+ * Implementation of the {@link McpToolService} interface.
  *
  * @author Ivica Cardic
  */
 @Service
 @Transactional
-public class McpActionServiceImpl implements McpActionService {
+public class McpActionServiceImpl implements McpToolService {
 
     private final McpToolRepository mcpActionRepository;
 
@@ -62,17 +62,17 @@ public class McpActionServiceImpl implements McpActionService {
     }
 
     @Override
-    public Optional<McpTool> fetchMcpAction(long mcpActionId) {
+    public Optional<McpTool> fetchMcpTool(long mcpActionId) {
         return mcpActionRepository.findById(mcpActionId);
     }
 
     @Override
-    public List<McpTool> getMcpActions() {
+    public List<McpTool> getMcpTools() {
         return mcpActionRepository.findAll();
     }
 
     @Override
-    public List<McpTool> getMcpActionsByComponentId(long mcpComponentId) {
+    public List<McpTool> getMcpToolsByComponentId(long mcpComponentId) {
         return mcpActionRepository.findAllByMcpComponentId(mcpComponentId);
     }
 }
