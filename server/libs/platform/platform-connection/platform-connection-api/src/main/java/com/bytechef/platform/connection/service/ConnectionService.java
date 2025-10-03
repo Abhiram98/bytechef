@@ -38,7 +38,7 @@ public interface ConnectionService {
     List<Connection> getConnections(String componentName, int version, ModeType type);
 
     List<Connection> getConnections(
-        String componentName, Integer connectionVersion, ConnectionEnvironment connectionEnvironment, Long tagId,
+        String componentName, Integer connectionVersion, ConnectionEnvironment environment, Long tagId,
         ModeType type);
 
     Connection update(long id, List<Long> tagIds);
