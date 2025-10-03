@@ -16,54 +16,54 @@
 
 package com.bytechef.platform.configuration.service;
 
-import com.bytechef.platform.configuration.domain.McpAction;
+import com.bytechef.platform.configuration.domain.McpTool;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Service interface for managing {@link McpAction} entities.
+ * Service interface for managing {@link McpTool} entities.
  *
  * @author Ivica Cardic
  */
-public interface McpActionService {
+public interface McpToolService {
 
     /**
      * Creates a new MCP action.
      *
-     * @param mcpAction the MCP action to create
+     * @param mcpTool the MCP action to create
      * @return the created MCP action
      */
-    McpAction create(McpAction mcpAction);
+    McpTool create(McpTool mcpTool);
 
     /**
      * Updates an existing MCP action.
      *
-     * @param mcpAction the MCP action to update
+     * @param mcpTool the MCP action to update
      * @return the updated MCP action
      */
-    McpAction update(McpAction mcpAction);
+    McpTool update(McpTool mcpTool);
 
     /**
      * Deletes an MCP action by ID.
      *
-     * @param mcpActionId the ID of the MCP action to delete
+     * @param mcpToolId the ID of the MCP action to delete
      */
-    void delete(long mcpActionId);
+    void delete(long mcpToolId);
 
     /**
      * Fetches an MCP action by ID.
      *
-     * @param mcpActionId the ID of the MCP action to fetch
+     * @param mcpToolId the ID of the MCP action to fetch
      * @return the MCP action, or empty if not found
      */
-    Optional<McpAction> fetchMcpAction(long mcpActionId);
+    Optional<McpTool> fetchMcpTool(long mcpToolId);
 
     /**
      * Gets all MCP actions.
      *
      * @return a list of all MCP actions
      */
-    List<McpAction> getMcpActions();
+    List<McpTool> getMcpTools();
 
     /**
      * Gets all MCP actions for a specific MCP component.
@@ -71,5 +71,5 @@ public interface McpActionService {
      * @param mcpComponentId the ID of the MCP component
      * @return a list of MCP actions for the specified component
      */
-    List<McpAction> getMcpActionsByComponentId(long mcpComponentId);
+    List<McpTool> getMcpToolsByComponentId(long mcpComponentId);
 }
