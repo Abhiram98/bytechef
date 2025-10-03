@@ -62,7 +62,7 @@ public class McpServerGraphQlController {
         ModeType type = ModeType.valueOf((String) input.get("type"));
         Environment environment = Environment.valueOf((String) input.get("environment"));
 
-        return mcpServerService.createFromInput(name, type, environment);
+        return mcpServerService.create(name, type, environment);
     }
 
     @MutationMapping
@@ -82,6 +82,6 @@ public class McpServerGraphQlController {
             environment = Environment.valueOf((String) input.get("environment"));
         }
 
-        return mcpServerService.updateFromInput(id, name, type, environment);
+        return mcpServerService.update(id, name, type, environment);
     }
 }
