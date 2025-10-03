@@ -129,7 +129,7 @@ public class WorkflowNodeTestOutputServiceImpl implements WorkflowNodeTestOutput
 
                         if (!Objects.equals(
                             workflowNodeType.operation(),
-                            workflowNodeTestOutput.getComponentOperationName())) {
+                            workflowNodeTestOutput.getTypeOperationName())) {
 
                             workflowNodeTestOutputRepository.delete(workflowNodeTestOutput);
                         }
@@ -168,9 +168,9 @@ public class WorkflowNodeTestOutputServiceImpl implements WorkflowNodeTestOutput
             workflowNodeTestOutputRepository.findByWorkflowIdAndWorkflowNodeName(workflowId, workflowNodeName),
             new WorkflowNodeTestOutput());
 
-        workflowNodeTestOutput.setComponentName(workflowNodeType.name());
-        workflowNodeTestOutput.setComponentOperationName(workflowNodeType.operation());
-        workflowNodeTestOutput.setComponentVersion(workflowNodeType.version());
+        workflowNodeTestOutput.setTypeName(workflowNodeType.name());
+        workflowNodeTestOutput.setTypeOperationName(workflowNodeType.operation());
+        workflowNodeTestOutput.setTypeVersion(workflowNodeType.version());
         workflowNodeTestOutput.setOutputSchema(outputSchema);
         workflowNodeTestOutput.setSampleOutput(sampleOutput);
         workflowNodeTestOutput.setWorkflowId(workflowId);
