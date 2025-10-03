@@ -85,7 +85,7 @@ public class ConnectionServiceImpl implements ConnectionService {
     @Override
     @Transactional(readOnly = true)
     public List<Connection> getConnections(
-        String componentName, Integer connectionVersion, ConnectionEnvironment connectionEnvironment, Long tagId,
+        String componentName, Integer connectionVersion, ConnectionEnvironment environment, Long tagId,
         ModeType type) {
 
         List<Connection> connections;
@@ -112,9 +112,9 @@ public class ConnectionServiceImpl implements ConnectionService {
             }
         }
 
-        if (connectionEnvironment != null) {
+        if (environment != null) {
             connections = connections.stream()
-                .filter(connection -> connection.getEnvironment() == connectionEnvironment)
+                .filter(connection -> connection.getEnvironment() == environment)
                 .toList();
         }
 

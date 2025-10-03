@@ -157,12 +157,12 @@ public class ConnectionFacadeImpl implements ConnectionFacade {
     @Transactional(readOnly = true)
     public List<ConnectionDTO> getConnections(
         String componentName, Integer connectionVersion, List<Long> connectionIds, Long tagId,
-        ConnectionEnvironment connectionEnvironment,
+        ConnectionEnvironment environment,
         ModeType type) {
 
         List<Connection> connections = CollectionUtils.filter(
             connectionService.getConnections(
-                componentName, connectionVersion, connectionEnvironment, tagId, type),
+                componentName, connectionVersion, environment, tagId, type),
             connection -> connectionIds.isEmpty() || connectionIds.contains(connection.getId()));
 
         return getConnections(connections);

@@ -70,7 +70,7 @@ public class RemoteConnectionServiceClient implements ConnectionService {
 
     @Override
     public List<Connection> getConnections(
-        String componentName, Integer connectionVersion, ConnectionEnvironment connectionEnvironment, Long tagId,
+        String componentName, Integer connectionVersion, ConnectionEnvironment environment, Long tagId,
         ModeType type) {
 
         throw new UnsupportedOperationException();
