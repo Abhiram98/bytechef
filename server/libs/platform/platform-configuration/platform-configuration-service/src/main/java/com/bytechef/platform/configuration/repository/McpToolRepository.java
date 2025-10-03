@@ -28,7 +28,7 @@ import org.springframework.stereotype.Repository;
  * @author Ivica Cardic
  */
 @Repository
-public interface McpActionRepository extends ListCrudRepository<McpTool, Long> {
+public interface McpToolRepository extends ListCrudRepository<McpTool, Long> {
 
     /**
      * Find all actions associated with a specific MCP component.

@@ -18,7 +18,7 @@ package com.bytechef.platform.configuration.service;
 
 import com.bytechef.commons.util.OptionalUtils;
 import com.bytechef.platform.configuration.domain.McpTool;
-import com.bytechef.platform.configuration.repository.McpActionRepository;
+import com.bytechef.platform.configuration.repository.McpToolRepository;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -33,9 +33,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class McpActionServiceImpl implements McpActionService {
 
-    private final McpActionRepository mcpActionRepository;
+    private final McpToolRepository mcpActionRepository;
 
-    public McpActionServiceImpl(McpActionRepository mcpActionRepository) {
+    public McpActionServiceImpl(McpToolRepository mcpActionRepository) {
         this.mcpActionRepository = mcpActionRepository;
     }
 
