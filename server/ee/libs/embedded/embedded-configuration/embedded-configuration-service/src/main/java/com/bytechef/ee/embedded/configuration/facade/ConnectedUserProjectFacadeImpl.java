@@ -60,7 +60,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
-public class ConnectUserProjectFacadeImpl implements ConnectedUserProjectFacade {
+public class ConnectedUserProjectFacadeImpl implements ConnectedUserProjectFacade {
 
     private static final String DEFAULT_DEFINITION = """
         {
@@ -88,7 +88,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectedUserProjectFacade 
     private final WorkflowTestConfigurationService workflowTestConfigurationService;
 
     @SuppressFBWarnings("EI")
-    public ConnectUserProjectFacadeImpl(
+    public ConnectedUserProjectFacadeImpl(
         ConnectedUserProjectService connectUserProjectService,
         ConnectedUserProjectWorkflowService connectedUserProjectWorkflowService,
         ConnectedUserService connectedUserService, ConnectionService connectionService,
