@@ -29,7 +29,7 @@ public interface ConnectUserProjectFacade {
     ConnectUserProjectWorkflowDTO
         getProjectWorkflow(String externalUserId, String workflowReferenceCode, Environment environment);
 
-    List<ConnectUserProjectWorkflowDTO> getProjectWorkflows(String externalUserId, Environment environment);
+    List<ConnectUserProjectWorkflowDTO> getConnectedUserProjectWorkflows(String externalUserId, Environment environment);
 
     void publishProjectWorkflow(
         String externalUserId, String workflowReferenceCode, String description, Environment environment);
