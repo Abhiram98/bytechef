@@ -36,7 +36,7 @@ import javax.crypto.Cipher;
 /**
  * @author Nikolina Spehar
  */
-public class CryptoHelperRSAEncryptAction {
+public class CryptoHelperRsaEncryptAction {
 
     public static final ModifiableActionDefinition ACTION_DEFINITION = action("RSAencrypt")
         .title("RSA Encrypt")
@@ -55,9 +55,9 @@ public class CryptoHelperRSAEncryptAction {
             outputSchema(
                 fileEntry()
                     .description("RSA encrypted file.")))
-        .perform(CryptoHelperRSAEncryptAction::perform);
+        .perform(CryptoHelperRsaEncryptAction::perform);
 
-    private CryptoHelperRSAEncryptAction() {
+    private CryptoHelperRsaEncryptAction() {
     }
 
     public static FileEntry perform(Parameters inputParameters, Parameters connectionParameters, Context context)
