@@ -31,48 +31,48 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
-public class McpActionServiceImpl implements McpToolService {
+public class McpToolServiceImpl implements McpToolService {
 
-    private final McpToolRepository mcpActionRepository;
+    private final McpToolRepository mcpToolRepository;
 
-    public McpActionServiceImpl(McpToolRepository mcpActionRepository) {
-        this.mcpActionRepository = mcpActionRepository;
+    public McpToolServiceImpl(McpToolRepository mcpToolRepository) {
+        this.mcpToolRepository = mcpToolRepository;
     }
 
     @Override
-    public McpTool create(McpTool mcpAction) {
-        return mcpActionRepository.save(mcpAction);
+    public McpTool create(McpTool mcpTool) {
+        return mcpToolRepository.save(mcpTool);
     }
 
     @Override
-    public McpTool update(McpTool mcpAction) {
-        McpTool currentMcpAction = OptionalUtils.get(mcpActionRepository.findById(mcpAction.getId()));
+    public McpTool update(McpTool mcpTool) {
+        McpTool currentMcpTool = OptionalUtils.get(mcpToolRepository.findById(mcpTool.getId()));
 
-        currentMcpAction.setName(mcpAction.getName());
+        currentMcpTool.setName(mcpTool.getName());
         // Skip updating parameters for now to avoid type casting issues
-        currentMcpAction.setMcpComponentId(mcpAction.getMcpComponentId());
-        currentMcpAction.setVersion(mcpAction.getVersion());
+        currentMcpTool.setMcpComponentId(mcpTool.getMcpComponentId());
+        currentMcpTool.setVersion(mcpTool.getVersion());
 
-        return mcpActionRepository.save(currentMcpAction);
+        return mcpToolRepository.save(currentMcpTool);
     }
 
     @Override
-    public void delete(long mcpActionId) {
-        mcpActionRepository.deleteById(mcpActionId);
+    public void delete(long mcpToolId) {
+        mcpToolRepository.deleteById(mcpToolId);
     }
 
     @Override
-    public Optional<McpTool> fetchMcpTool(long mcpActionId) {
-        return mcpActionRepository.findById(mcpActionId);
+    public Optional<McpTool> fetchMcpTool(long mcpToolId) {
+        return mcpToolRepository.findById(mcpToolId);
     }
 
     @Override
     public List<McpTool> getMcpTools() {
-        return mcpActionRepository.findAll();
+        return mcpToolRepository.findAll();
     }
 
     @Override
     public List<McpTool> getMcpToolsByComponentId(long mcpComponentId) {
-        return mcpActionRepository.findAllByMcpComponentId(mcpComponentId);
+        return mcpToolRepository.findAllByMcpComponentId(mcpComponentId);
     }
 }
