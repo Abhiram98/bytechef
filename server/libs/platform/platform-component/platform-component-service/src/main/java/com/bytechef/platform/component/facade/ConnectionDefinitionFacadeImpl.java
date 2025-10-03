@@ -51,10 +51,10 @@ public class ConnectionDefinitionFacadeImpl implements ConnectionDefinitionFacad
 
     @Override
     public OAuth2AuthorizationParameters getOAuth2AuthorizationParameters(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> authorizationParams) {
+        String componentName, int connectionVersion, String authorizationName, Map<String, ?> connectionParameters) {
 
         return connectionDefinitionService.getOAuth2AuthorizationParameters(
-            componentName, connectionVersion, authorizationName, authorizationParams,
+            componentName, connectionVersion, authorizationName, connectionParameters,
             contextFactory.createContext(componentName, null));
     }
 }
