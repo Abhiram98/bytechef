@@ -86,7 +86,7 @@ public class RemoteConnectionDefinitionServiceClient extends AbstractWorkerClien
 
     @Override
     public OAuth2AuthorizationParameters getOAuth2AuthorizationParameters(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> connectionParameters,
+        String componentName, int connectionVersion, String authorizationName, Map<String, ?> curConnectionParameters,
         Context context) {
 
         throw new UnsupportedOperationException();
