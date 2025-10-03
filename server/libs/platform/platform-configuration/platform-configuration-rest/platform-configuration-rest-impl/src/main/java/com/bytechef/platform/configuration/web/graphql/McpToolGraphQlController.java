@@ -32,28 +32,28 @@ import org.springframework.stereotype.Controller;
  */
 @Controller
 @ConditionalOnCoordinator
-public class McpActionGraphQlController {
+public class McpToolGraphQlController {
 
-    private final McpToolService mcpActionService;
+    private final McpToolService mcpToolService;
 
     @SuppressFBWarnings("EI")
-    public McpActionGraphQlController(McpToolService mcpActionService) {
-        this.mcpActionService = mcpActionService;
+    public McpToolGraphQlController(McpToolService mcpToolService) {
+        this.mcpToolService = mcpToolService;
     }
 
     @QueryMapping
-    public McpTool mcpAction(@Argument long id) {
-        return mcpActionService.fetchMcpTool(id)
+    public McpTool mcpTool(@Argument long id) {
+        return mcpToolService.fetchMcpTool(id)
             .orElse(null);
     }
 
     @QueryMapping
     public List<McpTool> mcpActions() {
-        return mcpActionService.getMcpTools();
+        return mcpToolService.getMcpTools();
     }
 
     @QueryMapping
     public List<McpTool> mcpActionsByComponentId(@Argument long mcpComponentId) {
-        return mcpActionService.getMcpToolsByComponentId(mcpComponentId);
+        return mcpToolService.getMcpToolsByComponentId(mcpComponentId);
     }
 }
