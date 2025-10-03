@@ -37,7 +37,7 @@ import javax.crypto.Cipher;
 /**
  * @author Nikolina Spehar
  */
-public class CryptoHelperRSADecryptAction {
+public class CryptoHelperRsaDecryptAction {
 
     public static final ModifiableActionDefinition ACTION_DEFINITION = action("RSAdecrypt")
         .title("RSA Decrypt")
@@ -56,9 +56,9 @@ public class CryptoHelperRSADecryptAction {
             outputSchema(
                 fileEntry()
                     .description("Decrypted file.")))
-        .perform(CryptoHelperRSADecryptAction::perform);
+        .perform(CryptoHelperRsaDecryptAction::perform);
 
-    private CryptoHelperRSADecryptAction() {
+    private CryptoHelperRsaDecryptAction() {
     }
 
     public static FileEntry perform(Parameters inputParameters, Parameters connectionParameters, Context context)
