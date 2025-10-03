@@ -107,7 +107,7 @@ public class ConnectedUserProjectWorkflowApiController implements ConnectedUserP
 
         return ResponseEntity.ok(
             connectUserProjectFacade
-                .getProjectWorkflows(
+                .getConnectedUserProjectWorkflows(
                     OptionalUtils.get(SecurityUtils.getCurrentUserLogin(), "User not found"),
                     getEnvironment(xEnvironment))
                 .stream()
@@ -194,7 +194,7 @@ public class ConnectedUserProjectWorkflowApiController implements ConnectedUserP
         String externalUserId, EnvironmentModel xEnvironment) {
 
         return ResponseEntity.ok(
-            connectUserProjectFacade.getProjectWorkflows(externalUserId, getEnvironment(xEnvironment))
+            connectUserProjectFacade.getConnectedUserProjectWorkflows(externalUserId, getEnvironment(xEnvironment))
                 .stream()
                 .map(workflow -> conversionService.convert(workflow, ConnectedUserProjectWorkflowModel.class))
                 .toList());

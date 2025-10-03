@@ -201,12 +201,12 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     @Override
-    public List<ConnectUserProjectWorkflowDTO> getProjectWorkflows(String externalUserId, Environment environment) {
+    public List<ConnectUserProjectWorkflowDTO> getConnectedUserProjectWorkflows(String externalUserId, Environment environment) {
         ConnectedUserProject connectedUserProject = checkConnectedUserProject(externalUserId, environment);
 
         Project project = projectService.getProject(connectedUserProject.getProjectId());
 
-        List<ProjectWorkflow> latestProjectWorkflows = projectWorkflowService.getProjectWorkflows(
+        List<ProjectWorkflow> latestProjectWorkflows = projectWorkflowService.getConnectedUserProjectWorkflows(
             project.getId(), project.getLastVersion());
 
         List<String> latestWorkflowIds = latestProjectWorkflows.stream()
