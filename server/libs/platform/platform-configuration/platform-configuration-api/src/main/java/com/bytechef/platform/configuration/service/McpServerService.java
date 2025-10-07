@@ -75,7 +75,7 @@ public interface McpServerService {
      * @param environment the environment of the server
      * @return the created MCP server
      */
-    McpServer createFromInput(String name, ModeType type, Environment environment);
+    McpServer create(String name, ModeType type, Environment environment);
 
     /**
      * Updates an existing MCP server with the provided input parameters.
@@ -87,7 +87,7 @@ public interface McpServerService {
      * @return the updated MCP server
      * @throws IllegalArgumentException if the MCP server with the given ID is not found
      */
-    McpServer updateFromInput(long id, String name, ModeType type, Environment environment);
+    McpServer update(long id, String name, ModeType type, Environment environment);
 
     /**
      * Updates the tags of an MCP server.

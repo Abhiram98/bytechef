@@ -77,14 +77,14 @@ public class McpServerServiceImpl implements McpServerService {
     }
 
     @Override
-    public McpServer createFromInput(String name, ModeType type, Environment environment) {
+    public McpServer create(String name, ModeType type, Environment environment) {
         McpServer mcpServer = new McpServer(name, type, environment);
 
         return create(mcpServer);
     }
 
     @Override
-    public McpServer updateFromInput(long id, String name, ModeType type, Environment environment) {
+    public McpServer update(long id, String name, ModeType type, Environment environment) {
         McpServer existingMcpServer = fetchMcpServer(id)
             .orElseThrow(() -> new IllegalArgumentException("McpServer not found with id: " + id));
 
