@@ -50,7 +50,7 @@ public class RemoteConnectionDefinitionFacadeController {
         @Valid @RequestBody AuthorizationCallbackRequest authorizationCallbackRequest) {
 
         return ResponseEntity.ok(
-            connectionDefinitionFacade.executeAuthorizationCallback(
+            connectionDefinitionFacade.executeConnectionCallback(
                 authorizationCallbackRequest.componentName, authorizationCallbackRequest.connectionVersion,
                 authorizationCallbackRequest.authorizationName(), authorizationCallbackRequest.authorizationParams(),
                 authorizationCallbackRequest.redirectUri()));
@@ -74,7 +74,7 @@ public class RemoteConnectionDefinitionFacadeController {
         }
 
         return ResponseEntity.ok(
-            connectionDefinitionFacade.getOAuth2AuthorizationParameters(
+            connectionDefinitionFacade.getOAuth2ConnectionParameters(
                 connectionRequest.componentName, connectionRequest.connectionVersion,
                 connectionRequest.authorizationName(), connectionRequest.authorizationParams()));
     }

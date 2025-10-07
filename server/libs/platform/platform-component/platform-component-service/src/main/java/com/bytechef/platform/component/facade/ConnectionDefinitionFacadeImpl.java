@@ -40,21 +40,21 @@ public class ConnectionDefinitionFacadeImpl implements ConnectionDefinitionFacad
     }
 
     @Override
-    public AuthorizationCallbackResponse executeAuthorizationCallback(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> authorizationParams,
-        String redirectUri) {
+    public AuthorizationCallbackResponse executeConnectionCallback(
+            String componentName, int connectionVersion, String connectionName, Map<String, ?> authorizationParams,
+            String redirectUri) {
 
         return connectionDefinitionService.executeAuthorizationCallback(
-            componentName, connectionVersion, authorizationName, authorizationParams,
+            componentName, connectionVersion, connectionName, authorizationParams,
             contextFactory.createContext(componentName, null), redirectUri);
     }
 
     @Override
-    public OAuth2AuthorizationParameters getOAuth2AuthorizationParameters(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> authorizationParams) {
+    public OAuth2AuthorizationParameters getOAuth2ConnectionParameters(
+            String componentName, int connectionVersion, String connectionName, Map<String, ?> connectionParameters) {
 
         return connectionDefinitionService.getOAuth2AuthorizationParameters(
-            componentName, connectionVersion, authorizationName, authorizationParams,
+            componentName, connectionVersion, connectionName, connectionParameters,
             contextFactory.createContext(componentName, null));
     }
 }

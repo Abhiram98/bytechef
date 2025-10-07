@@ -44,7 +44,7 @@ public class OAuth2ParametersFacadeImpl implements OAuth2ParametersFacade {
     public OAuth2AuthorizationParameters getOAuth2AuthorizationParameters(
         String componentName, int connectionVersion, Map<String, ?> connectionParameters, String authorizationName) {
 
-        return connectionDefinitionFacade.getOAuth2AuthorizationParameters(
+        return connectionDefinitionFacade.getOAuth2ConnectionParameters(
             componentName, connectionVersion, authorizationName,
             oAuth2Service.checkPredefinedParameters(componentName, connectionParameters));
     }
