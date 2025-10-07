@@ -28,7 +28,7 @@ import com.bytechef.platform.configuration.accessor.JobPrincipalAccessor;
 import com.bytechef.platform.configuration.accessor.JobPrincipalAccessorRegistry;
 import com.bytechef.platform.configuration.service.WorkflowTestConfigurationService;
 import com.bytechef.platform.connection.domain.Connection;
-import com.bytechef.platform.connection.domain.ConnectionEnvironment;
+import com.bytechef.platform.connection.domain.Environment;
 import com.bytechef.platform.connection.dto.ConnectionDTO;
 import com.bytechef.platform.connection.exception.ConnectionErrorType;
 import com.bytechef.platform.connection.service.ConnectionService;
@@ -157,7 +157,7 @@ public class ConnectionFacadeImpl implements ConnectionFacade {
     @Transactional(readOnly = true)
     public List<ConnectionDTO> getConnections(
         String componentName, Integer connectionVersion, List<Long> connectionIds, Long tagId,
-        ConnectionEnvironment connectionEnvironment,
+        Environment connectionEnvironment,
         ModeType type) {
 
         List<Connection> connections = CollectionUtils.filter(

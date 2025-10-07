@@ -11,7 +11,7 @@ import com.bytechef.atlas.coordinator.annotation.ConditionalOnCoordinator;
 import com.bytechef.commons.util.MapUtils;
 import com.bytechef.commons.util.StringUtils;
 import com.bytechef.ee.embedded.connection.web.rest.model.ConnectionModel;
-import com.bytechef.platform.connection.domain.ConnectionEnvironment;
+import com.bytechef.platform.connection.domain.Environment;
 import com.bytechef.platform.connection.dto.ConnectionDTO;
 import com.bytechef.platform.connection.facade.ConnectionFacade;
 import com.bytechef.platform.connection.web.rest.model.ConnectionEnvironmentModel;
@@ -75,7 +75,7 @@ public class ConnectionApiController implements ConnectionApi {
             connectionFacade
                 .getConnections(
                     componentName, connectionVersion,
-                    environment == null ? null : ConnectionEnvironment.valueOf(environment.name()),
+                    environment == null ? null : Environment.valueOf(environment.name()),
                     tagId, ModeType.EMBEDDED)
                 .stream()
                 .map(this::toConnectionModel)

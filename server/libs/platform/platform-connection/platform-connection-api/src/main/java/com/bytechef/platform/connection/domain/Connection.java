@@ -167,8 +167,8 @@ public final class Connection {
         return CredentialStatus.values()[credentialStatus];
     }
 
-    public ConnectionEnvironment getEnvironment() {
-        return ConnectionEnvironment.values()[environment];
+    public Environment getEnvironment() {
+        return Environment.values()[environment];
     }
 
     /**
@@ -244,7 +244,7 @@ public final class Connection {
         this.credentialStatus = credentialStatus.ordinal();
     }
 
-    public void setEnvironment(ConnectionEnvironment environment) {
+    public void setEnvironment(Environment environment) {
         this.environment = environment.ordinal();
     }
 

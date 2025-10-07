@@ -17,7 +17,7 @@
 package com.bytechef.platform.connection.service;
 
 import com.bytechef.platform.connection.domain.Connection;
-import com.bytechef.platform.connection.domain.ConnectionEnvironment;
+import com.bytechef.platform.connection.domain.Environment;
 import com.bytechef.platform.constant.ModeType;
 import java.util.List;
 import java.util.Map;
@@ -38,8 +38,8 @@ public interface ConnectionService {
     List<Connection> getConnections(String componentName, int version, ModeType type);
 
     List<Connection> getConnections(
-        String componentName, Integer connectionVersion, ConnectionEnvironment connectionEnvironment, Long tagId,
-        ModeType type);
+            String componentName, Integer connectionVersion, Environment connectionEnvironment, Long tagId,
+            ModeType type);
 
     Connection update(long id, List<Long> tagIds);
 
