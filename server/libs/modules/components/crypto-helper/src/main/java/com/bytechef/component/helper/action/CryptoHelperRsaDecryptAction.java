@@ -22,7 +22,7 @@ import static com.bytechef.component.definition.ComponentDsl.outputSchema;
 import static com.bytechef.component.definition.ComponentDsl.string;
 import static com.bytechef.component.helper.constant.CryptoHelperConstants.FILE;
 import static com.bytechef.component.helper.constant.CryptoHelperConstants.PRIVATE_KEY;
-import static com.bytechef.component.helper.util.CryptoHelperUtil.getPrivateRSAKeyFromString;
+import static com.bytechef.component.helper.util.CryptoHelperUtil.getPrivateRsaKeyFromString;
 
 import com.bytechef.component.definition.ComponentDsl.ModifiableActionDefinition;
 import com.bytechef.component.definition.Context;
@@ -37,7 +37,7 @@ import javax.crypto.Cipher;
 /**
  * @author Nikolina Spehar
  */
-public class CryptoHelperRSADecryptAction {
+public class CryptoHelperRsaDecryptAction {
 
     public static final ModifiableActionDefinition ACTION_DEFINITION = action("RSAdecrypt")
         .title("RSA Decrypt")
@@ -56,9 +56,9 @@ public class CryptoHelperRSADecryptAction {
             outputSchema(
                 fileEntry()
                     .description("Decrypted file.")))
-        .perform(CryptoHelperRSADecryptAction::perform);
+        .perform(CryptoHelperRsaDecryptAction::perform);
 
-    private CryptoHelperRSADecryptAction() {
+    private CryptoHelperRsaDecryptAction() {
     }
 
     public static FileEntry perform(Parameters inputParameters, Parameters connectionParameters, Context context)
@@ -67,7 +67,7 @@ public class CryptoHelperRSADecryptAction {
         FileEntry fileEntry = inputParameters.getRequiredFileEntry(FILE);
         byte[] encryptedData = context.file(file -> file.readAllBytes(fileEntry));
 
-        PrivateKey privateKey = getPrivateRSAKeyFromString(inputParameters.getRequiredString(PRIVATE_KEY));
+        PrivateKey privateKey = getPrivateRsaKeyFromString(inputParameters.getRequiredString(PRIVATE_KEY));
 
         Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
         cipher.init(Cipher.DECRYPT_MODE, privateKey);
