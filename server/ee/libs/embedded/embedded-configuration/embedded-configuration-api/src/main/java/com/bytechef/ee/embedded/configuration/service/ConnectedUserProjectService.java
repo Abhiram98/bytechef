@@ -28,7 +28,7 @@ public interface ConnectedUserProjectService {
 
     void delete(Long id);
 
-    Optional<ConnectedUserProject> fetchConnectUserProject(String externalUserId, Environment environment);
+    Optional<ConnectedUserProject> fetchConnectedUserProject(String externalUserId, Environment environment);
 
     ConnectedUserProject getConnectedUserProject(Long id);
 

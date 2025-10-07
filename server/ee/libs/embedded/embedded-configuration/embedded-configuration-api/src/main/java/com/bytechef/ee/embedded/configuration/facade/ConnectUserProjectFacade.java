@@ -18,22 +18,22 @@ import java.util.List;
  */
 public interface ConnectUserProjectFacade {
 
-    String createProjectWorkflow(
+    String createConnectedUserProjectWorkflow(
         String externalUserId, String definition, Environment environment);
 
-    void deleteProjectWorkflow(String externalUserId, String workflowReferenceCode, Environment environment);
+    void deleteConnectedUserProjectWorkflow(String externalUserId, String workflowReferenceCode, Environment environment);
 
-    void enableProjectWorkflow(
+    void enableConnectedUserProjectWorkflow(
         String externalUserId, String workflowReferenceCode, boolean enable, Environment environment);
 
     ConnectUserProjectWorkflowDTO
-        getProjectWorkflow(String externalUserId, String workflowReferenceCode, Environment environment);
+    getConnectedUserProjectWorkflow(String externalUserId, String workflowReferenceCode, Environment environment);
 
-    List<ConnectUserProjectWorkflowDTO> getProjectWorkflows(String externalUserId, Environment environment);
+    List<ConnectUserProjectWorkflowDTO> getConnectedUserProjectWorkflows(String externalUserId, Environment environment);
 
-    void publishProjectWorkflow(
+    void publishConnectedUserProjectWorkflow(
         String externalUserId, String workflowReferenceCode, String description, Environment environment);
 
-    void updateProjectWorkflow(
+    void updateConnectedUserProjectWorkflow(
         String externalUserId, String workflowReferenceCode, String definition, Environment environment);
 }

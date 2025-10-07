@@ -72,7 +72,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
         }
         """;
 
-    private final ConnectedUserProjectService connectUserProjectService;
+    private final ConnectedUserProjectService connectedUserProjectService;
     private final ConnectedUserProjectWorkflowService connectedUserProjectWorkflowService;
     private final ConnectedUserService connectedUserService;
     private final ConnectionService connectionService;
@@ -89,7 +89,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
 
     @SuppressFBWarnings("EI")
     public ConnectUserProjectFacadeImpl(
-        ConnectedUserProjectService connectUserProjectService,
+        ConnectedUserProjectService connectedUserProjectService,
         ConnectedUserProjectWorkflowService connectedUserProjectWorkflowService,
         ConnectedUserService connectedUserService, ConnectionService connectionService,
         ProjectDeploymentFacade projectDeploymentFacade, ProjectDeploymentService projectDeploymentService,
@@ -98,7 +98,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
         WorkflowService workflowService, WorkflowTestConfigurationFacade workflowTestConfigurationFacade,
         WorkflowTestConfigurationService workflowTestConfigurationService) {
 
-        this.connectUserProjectService = connectUserProjectService;
+        this.connectedUserProjectService = connectedUserProjectService;
         this.connectedUserService = connectedUserService;
         this.connectedUserProjectWorkflowService = connectedUserProjectWorkflowService;
         this.connectionService = connectionService;
@@ -115,7 +115,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     @Override
-    public String createProjectWorkflow(String externalUserId, String definition, Environment environment) {
+    public String createConnectedUserProjectWorkflow(String externalUserId, String definition, Environment environment) {
         ConnectedUserProject connectedUserProject = checkConnectedUserProject(externalUserId, environment);
 
         ProjectWorkflow projectWorkflow = projectFacade.addWorkflow(
@@ -137,10 +137,10 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     @Override
-    public void deleteProjectWorkflow(String externalUserId, String workflowReferenceCode, Environment environment) {
+    public void deleteConnectedUserProjectWorkflow(String externalUserId, String workflowReferenceCode, Environment environment) {
         ConnectedUserProject connectedUserProject = checkConnectedUserProject(externalUserId, environment);
 
-        List<ProjectWorkflow> projectWorkflows = projectWorkflowService.getProjectWorkflows(
+        List<ProjectWorkflow> projectWorkflows = projectWorkflowService.getConnectedUserProjectWorkflows(
             connectedUserProject.getProjectId(), workflowReferenceCode);
 
         Set<Long> connectionIds = new HashSet<>();
@@ -167,7 +167,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     @Override
-    public void enableProjectWorkflow(
+    public void enableConnectedUserProjectWorkflow(
         String externalUserId, String workflowReferenceCode, boolean enable, Environment environment) {
 
         ConnectedUserProject connectedUserProject = checkConnectedUserProject(externalUserId, environment);
@@ -182,7 +182,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     @Override
-    public ConnectUserProjectWorkflowDTO getProjectWorkflow(
+    public ConnectUserProjectWorkflowDTO getConnectedUserProjectWorkflow(
         String externalUserId, String workflowReferenceCode, Environment environment) {
 
         ConnectedUserProject connectedUserProject = checkConnectedUserProject(externalUserId, environment);
@@ -201,12 +201,12 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     @Override
-    public List<ConnectUserProjectWorkflowDTO> getProjectWorkflows(String externalUserId, Environment environment) {
+    public List<ConnectUserProjectWorkflowDTO> getConnectedUserProjectWorkflows(String externalUserId, Environment environment) {
         ConnectedUserProject connectedUserProject = checkConnectedUserProject(externalUserId, environment);
 
         Project project = projectService.getProject(connectedUserProject.getProjectId());
 
-        List<ProjectWorkflow> latestProjectWorkflows = projectWorkflowService.getProjectWorkflows(
+        List<ProjectWorkflow> latestProjectWorkflows = projectWorkflowService.getConnectedUserProjectWorkflows(
             project.getId(), project.getLastVersion());
 
         List<String> latestWorkflowIds = latestProjectWorkflows.stream()
@@ -233,7 +233,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     @Override
-    public void publishProjectWorkflow(
+    public void publishConnectedUserProjectWorkflow(
         String externalUserId, String workflowReferenceCode, String description, Environment environment) {
 
         ConnectedUserProject connectedUserProject = checkConnectedUserProject(externalUserId, environment);
@@ -284,7 +284,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     @Override
-    public void updateProjectWorkflow(
+    public void updateConnectedUserProjectWorkflow(
         String externalUserId, String workflowReferenceCode, String definition, Environment environment) {
 
         ConnectedUserProject connectedUserProject = checkConnectedUserProject(externalUserId, environment);
@@ -298,8 +298,8 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
     }
 
     private ConnectedUserProject checkConnectedUserProject(String externalUserId, Environment environment) {
-        return connectUserProjectService
-            .fetchConnectUserProject(externalUserId, environment)
+        return connectedUserProjectService
+            .fetchConnectedUserProject(externalUserId, environment)
             .orElseGet(() -> {
                 Project project = new Project();
 
@@ -310,7 +310,7 @@ public class ConnectUserProjectFacadeImpl implements ConnectUserProjectFacade {
 
                 ConnectedUser connectedUser = connectedUserService.getConnectedUser(externalUserId, environment);
 
-                return connectUserProjectService.create(connectedUser.getId(), project.getId());
+                return connectedUserProjectService.create(connectedUser.getId(), project.getId());
             });
     }
 
