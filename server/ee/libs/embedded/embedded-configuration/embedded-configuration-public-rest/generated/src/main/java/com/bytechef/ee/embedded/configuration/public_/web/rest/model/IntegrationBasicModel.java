@@ -43,7 +43,7 @@ public class IntegrationBasicModel {
 
   private Boolean multipleInstances = false;
 
-  private @Nullable String title;
+  private @Nullable String name;
 
   public IntegrationBasicModel() {
     super();
@@ -221,7 +221,7 @@ public class IntegrationBasicModel {
   }
 
   public IntegrationBasicModel title(String title) {
-    this.title = title;
+    this.name = title;
     return this;
   }
 
@@ -233,11 +233,11 @@ public class IntegrationBasicModel {
   @Schema(name = "title", description = "The title of the integration's component.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("title")
   public String getTitle() {
-    return title;
+    return name;
   }
 
   public void setTitle(String title) {
-    this.title = title;
+    this.name = title;
   }
 
   @Override
@@ -257,12 +257,12 @@ public class IntegrationBasicModel {
         Objects.equals(this.id, integrationBasic.id) &&
         Objects.equals(this.integrationVersion, integrationBasic.integrationVersion) &&
         Objects.equals(this.multipleInstances, integrationBasic.multipleInstances) &&
-        Objects.equals(this.title, integrationBasic.title);
+        Objects.equals(this.name, integrationBasic.name);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(componentName, credentialStatus, description, enabled, icon, id, integrationVersion, multipleInstances, title);
+    return Objects.hash(componentName, credentialStatus, description, enabled, icon, id, integrationVersion, multipleInstances, name);
   }
 
   @Override
@@ -277,7 +277,7 @@ public class IntegrationBasicModel {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    integrationVersion: ").append(toIndentedString(integrationVersion)).append("\n");
     sb.append("    multipleInstances: ").append(toIndentedString(multipleInstances)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    title: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }
