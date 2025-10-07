@@ -41,10 +41,9 @@ import com.bytechef.platform.component.definition.ParametersFactory;
 import com.bytechef.platform.component.domain.ComponentDefinition;
 import com.bytechef.platform.component.service.UnifiedApiDefinitionService;
 import com.bytechef.platform.connection.domain.Connection;
-import com.bytechef.platform.connection.domain.ConnectionEnvironment;
+import com.bytechef.platform.connection.domain.Environment;
 import com.bytechef.platform.connection.exception.ConnectionErrorType;
 import com.bytechef.platform.connection.service.ConnectionService;
-import com.bytechef.platform.constant.Environment;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -86,8 +85,8 @@ public class UnifiedApiFacadeImpl implements UnifiedApiFacade {
 
     @Override
     public String create(
-        String externalUserId, UnifiedInputModel unifiedInputModel, UnifiedApiCategory category,
-        Long integrationInstanceId, Environment environment, ModelType modelType) {
+            String externalUserId, UnifiedInputModel unifiedInputModel, UnifiedApiCategory category,
+            Long integrationInstanceId, com.bytechef.platform.constant.Environment environment, ModelType modelType) {
 
         ComponentConnection connection = getComponentConnection(
             externalUserId, category, integrationInstanceId, environment);
@@ -110,8 +109,8 @@ public class UnifiedApiFacadeImpl implements UnifiedApiFacade {
 
     @Override
     public void delete(
-        String externalUserId, String id, UnifiedApiCategory category, Long integrationInstanceId,
-        Environment environment, ModelType modelType) {
+            String externalUserId, String id, UnifiedApiCategory category, Long integrationInstanceId,
+            com.bytechef.platform.constant.Environment environment, ModelType modelType) {
 
         ComponentConnection connection = getComponentConnection(
             externalUserId, category, integrationInstanceId, environment);
@@ -129,8 +128,8 @@ public class UnifiedApiFacadeImpl implements UnifiedApiFacade {
 
     @Override
     public UnifiedOutputModel get(
-        String externalUserId, String id, UnifiedApiCategory category, Long integrationInstanceId,
-        Environment environment, ModelType modelType) {
+            String externalUserId, String id, UnifiedApiCategory category, Long integrationInstanceId,
+            com.bytechef.platform.constant.Environment environment, ModelType modelType) {
 
         ComponentConnection connection = getComponentConnection(
             externalUserId, category, integrationInstanceId, environment);
@@ -153,8 +152,8 @@ public class UnifiedApiFacadeImpl implements UnifiedApiFacade {
 
     @Override
     public CursorPageSlice<? extends UnifiedOutputModel> getPage(
-        String externalUserId, CursorPageable cursorPageable, UnifiedApiCategory category, Long integrationInstanceId,
-        Environment environment, ModelType modelType) {
+            String externalUserId, CursorPageable cursorPageable, UnifiedApiCategory category, Long integrationInstanceId,
+            com.bytechef.platform.constant.Environment environment, ModelType modelType) {
 
         boolean isSorted = StringUtils.hasText(cursorPageable.getSort());
 
@@ -235,8 +234,8 @@ public class UnifiedApiFacadeImpl implements UnifiedApiFacade {
 
     @Override
     public void update(
-        String externalUserId, String id, UnifiedInputModel unifiedInputModel, UnifiedApiCategory category,
-        Long integrationInstanceId, Environment environment, ModelType modelType) {
+            String externalUserId, String id, UnifiedInputModel unifiedInputModel, UnifiedApiCategory category,
+            Long integrationInstanceId, com.bytechef.platform.constant.Environment environment, ModelType modelType) {
 
         ComponentConnection connection = getComponentConnection(
             externalUserId, category, integrationInstanceId, environment);
@@ -279,7 +278,7 @@ public class UnifiedApiFacadeImpl implements UnifiedApiFacade {
     }
 
     private ComponentConnection getComponentConnection(
-        String externalUserId, UnifiedApiCategory category, Long integrationInstanceId, Environment environment) {
+        String externalUserId, UnifiedApiCategory category, Long integrationInstanceId, com.bytechef.platform.constant.Environment environment) {
 
         if (integrationInstanceId == null) {
             List<String> componentNames = unifiedApiDefinitionService.getUnifiedApiComponentDefinitions(category)
@@ -302,7 +301,7 @@ public class UnifiedApiFacadeImpl implements UnifiedApiFacade {
 
         Connection connection = connectionService.getConnection(connectionId);
 
-        ConnectionEnvironment connectionEnvironment = connection.getEnvironment();
+        Environment connectionEnvironment = connection.getEnvironment();
 
         if (!Objects.equals(connectionEnvironment.name(), environment.name())) {
             throw new ConfigurationException(

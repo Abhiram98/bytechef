@@ -21,7 +21,7 @@ import com.bytechef.automation.configuration.facade.WorkspaceConnectionFacade;
 import com.bytechef.automation.connection.web.rest.model.ConnectionModel;
 import com.bytechef.commons.util.MapUtils;
 import com.bytechef.commons.util.StringUtils;
-import com.bytechef.platform.connection.domain.ConnectionEnvironment;
+import com.bytechef.platform.connection.domain.Environment;
 import com.bytechef.platform.connection.dto.ConnectionDTO;
 import com.bytechef.platform.connection.facade.ConnectionFacade;
 import com.bytechef.platform.connection.web.rest.model.ConnectionEnvironmentModel;
@@ -86,7 +86,7 @@ public class ConnectionApiController implements ConnectionApi {
             workspaceConnectionFacade
                 .getConnections(
                     id, componentName, connectionVersion,
-                    environment == null ? null : ConnectionEnvironment.valueOf(environment.name()),
+                    environment == null ? null : Environment.valueOf(environment.name()),
                     tagId)
                 .stream()
                 .map(this::toConnectionModel)

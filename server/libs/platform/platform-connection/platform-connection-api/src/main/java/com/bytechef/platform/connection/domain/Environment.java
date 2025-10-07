@@ -19,7 +19,7 @@ package com.bytechef.platform.connection.domain;
 /**
  * @author Ivica Cardic
  */
-public enum ConnectionEnvironment {
+public enum Environment {
 
     DEVELOPMENT, STAGING, PRODUCTION
 }
