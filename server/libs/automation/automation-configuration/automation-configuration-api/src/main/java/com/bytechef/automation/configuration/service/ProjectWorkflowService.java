@@ -53,9 +53,9 @@ public interface ProjectWorkflowService {
 
     List<ProjectWorkflow> getProjectWorkflows(long projectId);
 
-    List<ProjectWorkflow> getProjectWorkflows(long projectId, int projectVersion);
+    List<ProjectWorkflow> getConnectedUserProjectWorkflows(long projectId, int projectVersion);
 
-    List<ProjectWorkflow> getProjectWorkflows(Long projectId, String workflowReferenceCode);
+    List<ProjectWorkflow> getConnectedUserProjectWorkflows(Long projectId, String workflowReferenceCode);
 
     String getProjectDeploymentWorkflowId(long projectDeploymentId, String workflowReferenceCode);
 

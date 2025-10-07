@@ -47,7 +47,7 @@ public class ConnectedUserProjectWorkflowApiController implements ConnectedUserP
     public ResponseEntity<Void> enableConnectedUserProjectWorkflow(
         String workflowReferenceCode, Boolean enable, EnvironmentModel xEnvironment) {
 
-        connectUserProjectFacade.enableProjectWorkflow(
+        connectUserProjectFacade.enableConnectedUserProjectWorkflow(
             OptionalUtils.get(SecurityUtils.getCurrentUserLogin(), "User not found"), workflowReferenceCode, enable,
             getEnvironment(xEnvironment));
 
@@ -61,7 +61,7 @@ public class ConnectedUserProjectWorkflowApiController implements ConnectedUserP
 
         return ResponseEntity.ok(
             conversionService.convert(
-                connectUserProjectFacade.getProjectWorkflow(
+                connectUserProjectFacade.getConnectedUserProjectWorkflow(
                     OptionalUtils.get(SecurityUtils.getCurrentUserLogin(), "User not found"), workflowReferenceCode,
                     getEnvironment(xEnvironment)),
                 ConnectedUserProjectWorkflowModel.class));
@@ -72,7 +72,7 @@ public class ConnectedUserProjectWorkflowApiController implements ConnectedUserP
         String workflowReferenceCode, EnvironmentModel xEnvironment,
         PublishConnectedUserProjectWorkflowRequestModel publishConnectedUserProjectWorkflowRequestModel) {
 
-        connectUserProjectFacade.publishProjectWorkflow(
+        connectUserProjectFacade.publishConnectedUserProjectWorkflow(
             OptionalUtils.get(SecurityUtils.getCurrentUserLogin(), "User not found"), workflowReferenceCode,
             publishConnectedUserProjectWorkflowRequestModel.getDescription(), getEnvironment(xEnvironment));
 

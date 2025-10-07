@@ -72,7 +72,7 @@ public class ConnectedUserProjectServiceImpl implements ConnectedUserProjectServ
     @Override
     @Transactional(readOnly = true)
     public ConnectedUserProject getConnectUserProject(String externalUserId, Environment environment) {
-        return OptionalUtils.get(fetchConnectUserProject(externalUserId, environment));
+        return OptionalUtils.get(fetchConnectedUserProject(externalUserId, environment));
     }
 
     @Override
