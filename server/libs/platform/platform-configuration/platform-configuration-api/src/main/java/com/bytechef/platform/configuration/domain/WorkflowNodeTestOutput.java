@@ -39,13 +39,13 @@ import org.springframework.data.relational.core.mapping.Table;
 public class WorkflowNodeTestOutput {
 
     @Column("component_name")
-    private String componentName;
+    private String typeName;
 
     @Column("component_operation_name")
-    private String componentOperationName;
+    private String typeOperationName;
 
     @Column("component_version")
-    private int componentVersion;
+    private int typeVersion;
 
     @CreatedBy
     @Column("created_by")
@@ -100,16 +100,16 @@ public class WorkflowNodeTestOutput {
         return getClass().hashCode();
     }
 
-    public String getComponentName() {
-        return componentName;
+    public String getTypeName() {
+        return typeName;
     }
 
-    public String getComponentOperationName() {
-        return componentOperationName;
+    public String getTypeOperationName() {
+        return typeOperationName;
     }
 
-    public int getComponentVersion() {
-        return componentVersion;
+    public int getTypeVersion() {
+        return typeVersion;
     }
 
     public String getCreatedBy() {
@@ -156,16 +156,16 @@ public class WorkflowNodeTestOutput {
         return workflowNodeName;
     }
 
-    public void setComponentName(String componentName) {
-        this.componentName = componentName;
+    public void setTypeName(String typeName) {
+        this.typeName = typeName;
     }
 
-    public void setComponentOperationName(String componentOperationName) {
-        this.componentOperationName = componentOperationName;
+    public void setTypeOperationName(String typeOperationName) {
+        this.typeOperationName = typeOperationName;
     }
 
-    public void setComponentVersion(int componentVersion) {
-        this.componentVersion = componentVersion;
+    public void setTypeVersion(int typeVersion) {
+        this.typeVersion = typeVersion;
     }
 
     public void setId(Long id) {
@@ -195,9 +195,9 @@ public class WorkflowNodeTestOutput {
     @Override
     public String toString() {
         return "WorkflowTestNodeOutput{" +
-            "componentName='" + componentName + '\'' +
-            ", componentOperationName='" + componentOperationName + '\'' +
-            ", componentVersion=" + componentVersion +
+            "componentName='" + typeName + '\'' +
+            ", componentOperationName='" + typeOperationName + '\'' +
+            ", componentVersion=" + typeVersion +
             ", createdBy='" + createdBy + '\'' +
             ", createdDate=" + createdDate +
             ", id=" + id +
