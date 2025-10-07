@@ -73,7 +73,7 @@ public class CryptoHelperUtil {
         return keyFactory.generatePublic(keySpec);
     }
 
-    public static PrivateKey getPrivateRSAKeyFromString(String pemKey) throws Exception {
+    public static PrivateKey getPrivateRsaKeyFromString(String pemKey) throws Exception {
         String privateKeyPEM = pemKey
             .replace("-----BEGIN PRIVATE KEY-----", "")
             .replace("-----END PRIVATE KEY-----", "")

@@ -22,7 +22,7 @@ import static com.bytechef.component.definition.ComponentDsl.outputSchema;
 import static com.bytechef.component.definition.ComponentDsl.string;
 import static com.bytechef.component.helper.constant.CryptoHelperConstants.FILE;
 import static com.bytechef.component.helper.constant.CryptoHelperConstants.PRIVATE_KEY;
-import static com.bytechef.component.helper.util.CryptoHelperUtil.getPrivateRSAKeyFromString;
+import static com.bytechef.component.helper.util.CryptoHelperUtil.getPrivateRsaKeyFromString;
 
 import com.bytechef.component.definition.ComponentDsl.ModifiableActionDefinition;
 import com.bytechef.component.definition.Context;
@@ -63,7 +63,7 @@ public class CryptoHelperSignAction {
     protected static FileEntry perform(Parameters inputParameters, Parameters connectionParameters, Context context)
         throws Exception {
 
-        PrivateKey privateKey = getPrivateRSAKeyFromString(inputParameters.getRequiredString(PRIVATE_KEY));
+        PrivateKey privateKey = getPrivateRsaKeyFromString(inputParameters.getRequiredString(PRIVATE_KEY));
 
         FileEntry fileEntry = inputParameters.getRequiredFileEntry(FILE);
         byte[] fileBytes = context.file(file -> file.readAllBytes(fileEntry));
