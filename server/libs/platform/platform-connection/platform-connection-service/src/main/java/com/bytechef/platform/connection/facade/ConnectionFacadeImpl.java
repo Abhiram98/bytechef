@@ -97,7 +97,7 @@ public class ConnectionFacadeImpl implements ConnectionFacade {
                 authorizationType == AuthorizationType.OAUTH2_AUTHORIZATION_CODE_PKCE) {
 
                 AuthorizationCallbackResponse authorizationCallbackResponse =
-                    connectionDefinitionFacade.executeAuthorizationCallback(
+                    connectionDefinitionFacade.executeConnectionCallback(
                         connection.getComponentName(), connection.getConnectionVersion(),
                         connection.getAuthorizationName(),
                         oAuth2Service.checkPredefinedParameters(

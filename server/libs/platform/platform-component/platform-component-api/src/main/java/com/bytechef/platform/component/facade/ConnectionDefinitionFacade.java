@@ -25,10 +25,10 @@ import java.util.Map;
  */
 public interface ConnectionDefinitionFacade {
 
-    AuthorizationCallbackResponse executeAuthorizationCallback(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> authorizationParams,
+    AuthorizationCallbackResponse executeConnectionCallback(
+        String componentName, int connectionVersion, String connectionName, Map<String, ?> authorizationParams,
         String redirectUri);
 
-    OAuth2AuthorizationParameters getOAuth2AuthorizationParameters(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> authorizationParams);
+    OAuth2AuthorizationParameters getOAuth2ConnectionParameters(
+        String componentName, int connectionVersion, String connectionName, Map<String, ?> connectionParameters);
 }
