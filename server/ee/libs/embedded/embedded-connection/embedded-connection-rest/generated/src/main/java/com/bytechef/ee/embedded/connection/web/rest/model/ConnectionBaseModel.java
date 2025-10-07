@@ -37,7 +37,7 @@ public class ConnectionBaseModel {
 
   private @Nullable Boolean active;
 
-  private @Nullable String authorizationName;
+  private @Nullable String authorizationType;
 
   @Valid
   private Map<String, Object> authorizationParameters = new HashMap<>();
@@ -110,7 +110,7 @@ public class ConnectionBaseModel {
   }
 
   public ConnectionBaseModel authorizationName(String authorizationName) {
-    this.authorizationName = authorizationName;
+    this.authorizationType = authorizationName;
     return this;
   }
 
@@ -122,11 +122,11 @@ public class ConnectionBaseModel {
   @Schema(name = "authorizationName", description = "The name of an authorization used by this connection. Used for HTTP based services.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("authorizationName")
   public String getAuthorizationName() {
-    return authorizationName;
+    return authorizationType;
   }
 
   public void setAuthorizationName(String authorizationName) {
-    this.authorizationName = authorizationName;
+    this.authorizationType = authorizationName;
   }
 
   public ConnectionBaseModel authorizationParameters(Map<String, Object> authorizationParameters) {
@@ -471,7 +471,7 @@ public class ConnectionBaseModel {
     }
     ConnectionBaseModel connectionBase = (ConnectionBaseModel) o;
     return Objects.equals(this.active, connectionBase.active) &&
-        Objects.equals(this.authorizationName, connectionBase.authorizationName) &&
+        Objects.equals(this.authorizationType, connectionBase.authorizationType) &&
         Objects.equals(this.authorizationParameters, connectionBase.authorizationParameters) &&
         Objects.equals(this.componentName, connectionBase.componentName) &&
         Objects.equals(this.connectionParameters, connectionBase.connectionParameters) &&
@@ -491,7 +491,7 @@ public class ConnectionBaseModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(active, authorizationName, authorizationParameters, componentName, connectionParameters, connectionVersion, createdBy, createdDate, credentialStatus, environment, id, lastModifiedBy, lastModifiedDate, name, parameters, tags, version);
+    return Objects.hash(active, authorizationType, authorizationParameters, componentName, connectionParameters, connectionVersion, createdBy, createdDate, credentialStatus, environment, id, lastModifiedBy, lastModifiedDate, name, parameters, tags, version);
   }
 
   @Override
@@ -499,7 +499,7 @@ public class ConnectionBaseModel {
     StringBuilder sb = new StringBuilder();
     sb.append("class ConnectionBaseModel {\n");
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
-    sb.append("    authorizationName: ").append(toIndentedString(authorizationName)).append("\n");
+    sb.append("    authorizationName: ").append(toIndentedString(authorizationType)).append("\n");
     sb.append("    authorizationParameters: ").append(toIndentedString(authorizationParameters)).append("\n");
     sb.append("    componentName: ").append(toIndentedString(componentName)).append("\n");
     sb.append("    connectionParameters: ").append(toIndentedString(connectionParameters)).append("\n");
