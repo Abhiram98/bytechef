@@ -87,14 +87,14 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
     @Override
     public Map<String, ?> executeAcquire(
         String componentName, int connectionVersion, String authorizationName,
-        Map<String, ?> connectionParameters, Context context) {
+        Map<String, ?> curConnectionParameters, Context context) {
 
         Authorization authorization = componentDefinitionRegistry.getAuthorization(
             componentName, connectionVersion, authorizationName);
 
         try {
             return OptionalUtils.get(authorization.getAcquire())
-                .apply(ParametersFactory.createParameters(connectionParameters), context);
+                .apply(ParametersFactory.createParameters(curConnectionParameters), context);
         } catch (Exception e) {
             throw new ConfigurationException(e, ConnectionDefinitionErrorType.EXECUTE_ACQUIRE);
         }
@@ -103,7 +103,7 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
     @Override
     public ApplyResponse executeAuthorizationApply(
         String componentName, int connectionVersion, String authorizationName,
-        Map<String, ?> connectionParameters, Context context) {
+        Map<String, ?> curConnectionParameters, Context context) {
 
         Authorization authorization = componentDefinitionRegistry.getAuthorization(
             componentName, connectionVersion, authorizationName);
@@ -112,7 +112,7 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
             authorization.getApply(), getDefaultApplyFunction(authorization.getType()));
 
         try {
-            return applyFunction.apply(ParametersFactory.createParameters(connectionParameters), context);
+            return applyFunction.apply(ParametersFactory.createParameters(curConnectionParameters), context);
         } catch (Exception e) {
             throw new ConfigurationException(e, ConnectionDefinitionErrorType.EXECUTE_AUTHORIZATION_APPLY);
         }
@@ -121,7 +121,7 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
     @Override
     public AuthorizationCallbackResponse executeAuthorizationCallback(
         String componentName, int connectionVersion, String authorizationName,
-        Map<String, ?> connectionParameters, Context context, String redirectUri) {
+        Map<String, ?> curConnectionParameters, Context context, String redirectUri) {
 
         Authorization authorization = componentDefinitionRegistry.getAuthorization(
             componentName, connectionVersion, authorizationName);
@@ -162,8 +162,8 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
 
         try {
             return authorizationCallbackFunction.apply(
-                ParametersFactory.createParameters(connectionParameters),
-                MapUtils.getString(connectionParameters, CODE), redirectUri, verifier, context);
+                ParametersFactory.createParameters(curConnectionParameters),
+                MapUtils.getString(curConnectionParameters, CODE), redirectUri, verifier, context);
         } catch (Exception e) {
             throw new ConfigurationException(
                 e, ConnectionDefinitionErrorType.EXECUTE_AUTHORIZATION_CALLBACK);
@@ -180,7 +180,7 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
         BaseUriFunction baseUriFunction =
             OptionalUtils.orElse(
                 connectionDefinition.getBaseUri(),
-                (connectionParameters, context1) -> getDefaultBaseUri(connectionParameters));
+                (curConnectionParameters, context1) -> getDefaultBaseUri(curConnectionParameters));
 
         return Optional.ofNullable(
             baseUriFunction.apply(ParametersFactory.createParameters(connection.parameters()), context));
@@ -189,7 +189,7 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
     @Override
     public RefreshTokenResponse executeRefresh(
         String componentName, int connectionVersion, String authorizationName,
-        Map<String, ?> connectionParameters, Context context) {
+        Map<String, ?> curConnectionParameters, Context context) {
 
         Authorization authorization = componentDefinitionRegistry.getAuthorization(
             componentName, connectionVersion, authorizationName);
@@ -216,7 +216,7 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
                         context1))));
 
         try {
-            return refreshFunction.apply(ParametersFactory.createParameters(connectionParameters), context);
+            return refreshFunction.apply(ParametersFactory.createParameters(curConnectionParameters), context);
 
         } catch (Exception exception) {
             throw new ConfigurationException(
@@ -308,27 +308,27 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
 
         AuthorizationUrlFunction authorizationUrlFunction = OptionalUtils.orElse(
             authorization.getAuthorizationUrl(),
-            (connectionParameters, context1) -> getDefaultAuthorizationUrl(
-                connectionParameters));
+            (curConnectionParameters, context1) -> getDefaultAuthorizationUrl(
+                curConnectionParameters));
         ClientIdFunction clientIdFunction = OptionalUtils.orElse(
             authorization.getClientId(),
-            (connectionParameters, context1) -> getDefaultClientId(connectionParameters));
+            (curConnectionParameters, context1) -> getDefaultClientId(curConnectionParameters));
         ScopesFunction scopesFunction = OptionalUtils.orElse(
             authorization.getScopes(),
-            (connectionParameters, context1) -> getDefaultScopes(connectionParameters));
+            (curConnectionParameters, context1) -> getDefaultScopes(curConnectionParameters));
         OAuth2AuthorizationExtraQueryParametersFunction oAuth2AuthorizationExtraQueryParametersFunction =
             OptionalUtils.orElse(
                 authorization.getOAuth2AuthorizationExtraQueryParameters(),
-                (connectionParameters, context1) -> Map.of());
+                (curConnectionParameters, context1) -> Map.of());
 
-        Parameters connectionParameters = ParametersFactory.createParameters(authorizationParams);
+        Parameters curConnectionParameters = ParametersFactory.createParameters(authorizationParams);
 
         try {
             return new OAuth2AuthorizationParameters(
-                authorizationUrlFunction.apply(connectionParameters, context),
-                clientIdFunction.apply(connectionParameters, context),
-                oAuth2AuthorizationExtraQueryParametersFunction.apply(connectionParameters, context),
-                scopesFunction.apply(connectionParameters, context));
+                authorizationUrlFunction.apply(curConnectionParameters, context),
+                clientIdFunction.apply(curConnectionParameters, context),
+                oAuth2AuthorizationExtraQueryParametersFunction.apply(curConnectionParameters, context),
+                scopesFunction.apply(curConnectionParameters, context));
         } catch (Exception e) {
             throw new ConfigurationException(
                 e, ConnectionDefinitionErrorType.GET_OAUTH2_AUTHORIZATION_PARAMETERS);
@@ -353,26 +353,26 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
 
     private static ApplyFunction getDefaultApplyFunction(AuthorizationType type) {
         return switch (type) {
-            case API_KEY -> (Parameters connectionParameters, Context context) -> {
+            case API_KEY -> (Parameters curConnectionParameters, Context context) -> {
                 String addTo = MapUtils.getString(
-                    connectionParameters, Authorization.ADD_TO, ApiTokenLocation.HEADER.name());
+                    curConnectionParameters, Authorization.ADD_TO, ApiTokenLocation.HEADER.name());
 
                 if (ApiTokenLocation.valueOf(addTo.toUpperCase()) == ApiTokenLocation.HEADER) {
                     return ApplyResponse.ofHeaders(
                         Map.of(
-                            MapUtils.getString(connectionParameters, Authorization.KEY, Authorization.API_TOKEN),
-                            List.of(MapUtils.getString(connectionParameters, Authorization.VALUE, ""))));
+                            MapUtils.getString(curConnectionParameters, Authorization.KEY, Authorization.API_TOKEN),
+                            List.of(MapUtils.getString(curConnectionParameters, Authorization.VALUE, ""))));
                 } else {
                     return ApplyResponse.ofQueryParameters(
                         Map.of(
-                            MapUtils.getString(connectionParameters, Authorization.KEY, Authorization.API_TOKEN),
-                            List.of(MapUtils.getString(connectionParameters, Authorization.VALUE, ""))));
+                            MapUtils.getString(curConnectionParameters, Authorization.KEY, Authorization.API_TOKEN),
+                            List.of(MapUtils.getString(curConnectionParameters, Authorization.VALUE, ""))));
                 }
             };
-            case BASIC_AUTH, DIGEST_AUTH -> (Parameters connectionParameters, Context context) -> {
+            case BASIC_AUTH, DIGEST_AUTH -> (Parameters curConnectionParameters, Context context) -> {
                 String valueToEncode =
-                    MapUtils.getString(connectionParameters, Authorization.USERNAME) +
-                        ":" + MapUtils.getString(connectionParameters, Authorization.PASSWORD);
+                    MapUtils.getString(curConnectionParameters, Authorization.USERNAME) +
+                        ":" + MapUtils.getString(curConnectionParameters, Authorization.PASSWORD);
 
                 return ApplyResponse.ofHeaders(
                     Map.of(
@@ -381,23 +381,23 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
                             "Basic " +
                                 EncodingUtils.base64EncodeToString(valueToEncode.getBytes(StandardCharsets.UTF_8)))));
             };
-            case BEARER_TOKEN -> (Parameters connectionParameters, Context context) -> ApplyResponse.ofHeaders(
+            case BEARER_TOKEN -> (Parameters curConnectionParameters, Context context) -> ApplyResponse.ofHeaders(
                 Map.of(
                     Authorization.AUTHORIZATION,
                     List.of(
-                        Authorization.BEARER + " " + MapUtils.getString(connectionParameters, Authorization.TOKEN))));
-            case CUSTOM -> (Parameters connectionParameters, Context context) -> null;
+                        Authorization.BEARER + " " + MapUtils.getString(curConnectionParameters, Authorization.TOKEN))));
+            case CUSTOM -> (Parameters curConnectionParameters, Context context) -> null;
             case OAUTH2_AUTHORIZATION_CODE, OAUTH2_AUTHORIZATION_CODE_PKCE, OAUTH2_CLIENT_CREDENTIALS,
                 OAUTH2_IMPLICIT_CODE, OAUTH2_RESOURCE_OWNER_PASSWORD -> (
-                    Parameters connectionParameters, Context context) -> ApplyResponse.ofHeaders(
+                Parameters curConnectionParameters, Context context) -> ApplyResponse.ofHeaders(
                         Map.of(
                             Authorization.AUTHORIZATION,
                             List.of(
                                 MapUtils.getString(
-                                    connectionParameters, Authorization.HEADER_PREFIX,
+                                    curConnectionParameters, Authorization.HEADER_PREFIX,
                                     Authorization.BEARER) +
                                     " " +
-                                    MapUtils.getRequiredString(connectionParameters, Authorization.ACCESS_TOKEN))));
+                                    MapUtils.getRequiredString(curConnectionParameters, Authorization.ACCESS_TOKEN))));
         };
     }
 
@@ -405,11 +405,11 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
         ClientIdFunction clientIdFunction, ClientSecretFunction clientSecretFunction,
         TokenUrlFunction tokenUrlFunction) {
 
-        return (connectionParameters, code, redirectUri, codeVerifier, context) -> {
+        return (curConnectionParameters, code, redirectUri, codeVerifier, context) -> {
             FormBodyPublisher.Builder builder = FormBodyPublisher.newBuilder();
 
-            builder.query("client_id", clientIdFunction.apply(connectionParameters, context));
-            builder.query("client_secret", clientSecretFunction.apply(connectionParameters, context));
+            builder.query("client_id", clientIdFunction.apply(curConnectionParameters, context));
+            builder.query("client_secret", clientSecretFunction.apply(curConnectionParameters, context));
             builder.query("code", code);
             builder.query("grant_type", "authorization_code");
             builder.query("redirect_uri", redirectUri);
@@ -425,7 +425,7 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
                 HttpResponse<String> httpResponse = httpClient.send(
                     HttpRequest.newBuilder()
                         .POST(builder.build())
-                        .uri(URI.create(tokenUrlFunction.apply(connectionParameters, context)))
+                        .uri(URI.create(tokenUrlFunction.apply(curConnectionParameters, context)))
                         .header("Accept", "application/json")
                         .build(),
                     HttpResponse.BodyHandlers.ofString());
@@ -457,12 +457,12 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
         ClientIdFunction clientIdFunction, ClientSecretFunction clientSecretFunction,
         RefreshTokenFunction refreshTokenFunction, RefreshUrlFunction refreshUrlFunction) {
 
-        return (connectionParameters, context) -> {
+        return (curConnectionParameters, context) -> {
             FormBodyPublisher.Builder builder = FormBodyPublisher.newBuilder();
 
-            builder.query("client_id", clientIdFunction.apply(connectionParameters, context));
-            builder.query("client_secret", clientSecretFunction.apply(connectionParameters, context));
-            builder.query("refresh_token", refreshTokenFunction.apply(connectionParameters, context));
+            builder.query("client_id", clientIdFunction.apply(curConnectionParameters, context));
+            builder.query("client_secret", clientSecretFunction.apply(curConnectionParameters, context));
+            builder.query("refresh_token", refreshTokenFunction.apply(curConnectionParameters, context));
             builder.query("grant_type", "refresh_token");
 
             try (HttpClient httpClient = Methanol.newBuilder()
@@ -472,7 +472,7 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
                 HttpResponse<String> httpResponse = httpClient.send(
                     HttpRequest.newBuilder()
                         .POST(builder.build())
-                        .uri(URI.create(refreshUrlFunction.apply(connectionParameters, context)))
+                        .uri(URI.create(refreshUrlFunction.apply(curConnectionParameters, context)))
                         .header("Accept", "application/json")
                         .build(),
                     HttpResponse.BodyHandlers.ofString());
@@ -500,25 +500,25 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
         };
     }
 
-    private static String getDefaultAuthorizationUrl(Parameters connectionParameters) {
-        return MapUtils.getString(connectionParameters, Authorization.AUTHORIZATION_URL);
+    private static String getDefaultAuthorizationUrl(Parameters curConnectionParameters) {
+        return MapUtils.getString(curConnectionParameters, Authorization.AUTHORIZATION_URL);
     }
 
-    private static String getDefaultBaseUri(Parameters connectionParameters) {
-        return MapUtils.getString(connectionParameters,
+    private static String getDefaultBaseUri(Parameters curConnectionParameters) {
+        return MapUtils.getString(curConnectionParameters,
             com.bytechef.component.definition.ConnectionDefinition.BASE_URI);
     }
 
-    private static String getDefaultClientId(Parameters connectionParameters) {
-        return MapUtils.getString(connectionParameters, Authorization.CLIENT_ID);
+    private static String getDefaultClientId(Parameters curConnectionParameters) {
+        return MapUtils.getString(curConnectionParameters, Authorization.CLIENT_ID);
     }
 
-    private static String getDefaultClientSecret(Parameters connectionParameters) {
-        return MapUtils.getString(connectionParameters, Authorization.CLIENT_SECRET);
+    private static String getDefaultClientSecret(Parameters curConnectionParameters) {
+        return MapUtils.getString(curConnectionParameters, Authorization.CLIENT_SECRET);
     }
 
-    private static String getDefaultRefreshToken(Parameters connectionParameters) {
-        return MapUtils.getString(connectionParameters, Authorization.REFRESH_TOKEN);
+    private static String getDefaultRefreshToken(Parameters curConnectionParameters) {
+        return MapUtils.getString(curConnectionParameters, Authorization.REFRESH_TOKEN);
     }
 
     private static PkceFunction getDefaultPkceFunction() {
@@ -528,24 +528,24 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
 
     @SuppressWarnings("PMD.UnusedPrivateMethod")
     private static String getDefaultRefreshUrl(
-        Parameters connectionParameters, TokenUrlFunction tokenUrlFunction, Context context) {
+        Parameters curConnectionParameters, TokenUrlFunction tokenUrlFunction, Context context) {
 
-        String refreshUrl = MapUtils.getString(connectionParameters, Authorization.REFRESH_URL);
+        String refreshUrl = MapUtils.getString(curConnectionParameters, Authorization.REFRESH_URL);
 
         if (refreshUrl != null) {
             return refreshUrl;
         }
 
         try {
-            return tokenUrlFunction.apply(connectionParameters, context);
+            return tokenUrlFunction.apply(curConnectionParameters, context);
         } catch (Exception e) {
             throw new ConfigurationException(e, ConnectionDefinitionErrorType.GET_DEFAULT_REFRESH_URL);
         }
     }
 
     @SuppressWarnings("unchecked")
-    private static List<String> getDefaultScopes(Parameters connectionParameters) {
-        Object scopes = MapUtils.get(connectionParameters, Authorization.SCOPES);
+    private static List<String> getDefaultScopes(Parameters curConnectionParameters) {
+        Object scopes = MapUtils.get(curConnectionParameters, Authorization.SCOPES);
 
         if (scopes == null) {
             return Collections.emptyList();
@@ -560,8 +560,8 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
         }
     }
 
-    private static String getDefaultTokenUrl(Parameters connectionParameters) {
-        return MapUtils.getString(connectionParameters, Authorization.TOKEN_URL);
+    private static String getDefaultTokenUrl(Parameters curConnectionParameters) {
+        return MapUtils.getString(curConnectionParameters, Authorization.TOKEN_URL);
     }
 
     private static ConnectionDefinition toConnectionDefinition(

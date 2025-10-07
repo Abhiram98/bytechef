@@ -34,25 +34,25 @@ import java.util.Optional;
 public interface ConnectionDefinitionService {
 
     Map<String, ?> executeAcquire(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> connectionParameters,
+        String componentName, int connectionVersion, String authorizationName, Map<String, ?> curConnectionParameters,
         Context context);
 
     ApplyResponse executeAuthorizationApply(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> connectionParameters,
+        String componentName, int connectionVersion, String authorizationName, Map<String, ?> curConnectionParameters,
         Context context);
 
     AuthorizationCallbackResponse executeAuthorizationCallback(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> connectionParameters,
+        String componentName, int connectionVersion, String authorizationName, Map<String, ?> curConnectionParameters,
         Context context, String redirectUri);
 
     Optional<String> executeBaseUri(String componentName, ComponentConnection connection, Context context);
 
     RefreshTokenResponse executeRefresh(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> connectionParameters,
+        String componentName, int connectionVersion, String authorizationName, Map<String, ?> curConnectionParameters,
         Context context);
 
     OAuth2AuthorizationParameters getOAuth2AuthorizationParameters(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> connectionParameters,
+        String componentName, int connectionVersion, String authorizationName, Map<String, ?> curConnectionParameters,
         Context context);
 
     List<String> getAuthorizationDetectOn(String componentName, int connectionVersion, String authorizationName);
