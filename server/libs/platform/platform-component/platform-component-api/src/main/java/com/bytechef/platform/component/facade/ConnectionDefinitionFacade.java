@@ -30,5 +30,5 @@ public interface ConnectionDefinitionFacade {
         String redirectUri);
 
     OAuth2AuthorizationParameters getOAuth2AuthorizationParameters(
-        String componentName, int connectionVersion, String authorizationName, Map<String, ?> authorizationParams);
+        String componentName, int connectionVersion, String authorizationName, Map<String, ?> connectionParameters);
 }
