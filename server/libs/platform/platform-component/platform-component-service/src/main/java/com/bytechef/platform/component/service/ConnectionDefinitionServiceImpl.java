@@ -308,27 +308,27 @@ public class ConnectionDefinitionServiceImpl implements ConnectionDefinitionServ
 
         AuthorizationUrlFunction authorizationUrlFunction = OptionalUtils.orElse(
             authorization.getAuthorizationUrl(),
-            (connectionParameters, context1) -> getDefaultAuthorizationUrl(
-                connectionParameters));
+            (curConnectionParameters, context1) -> getDefaultAuthorizationUrl(
+                curConnectionParameters));
         ClientIdFunction clientIdFunction = OptionalUtils.orElse(
             authorization.getClientId(),
-            (connectionParameters, context1) -> getDefaultClientId(connectionParameters));
+            (curConnectionParameters, context1) -> getDefaultClientId(curConnectionParameters));
         ScopesFunction scopesFunction = OptionalUtils.orElse(
             authorization.getScopes(),
-            (connectionParameters, context1) -> getDefaultScopes(connectionParameters));
+            (curConnectionParameters, context1) -> getDefaultScopes(curConnectionParameters));
         OAuth2AuthorizationExtraQueryParametersFunction oAuth2AuthorizationExtraQueryParametersFunction =
             OptionalUtils.orElse(
                 authorization.getOAuth2AuthorizationExtraQueryParameters(),
-                (connectionParameters, context1) -> Map.of());
+                (curConnectionParameters, context1) -> Map.of());
 
-        Parameters connectionParameters = ParametersFactory.createParameters(authorizationParams);
+        Parameters curConnectionParameters = ParametersFactory.createParameters(authorizationParams);
 
         try {
             return new OAuth2AuthorizationParameters(
-                authorizationUrlFunction.apply(connectionParameters, context),
-                clientIdFunction.apply(connectionParameters, context),
-                oAuth2AuthorizationExtraQueryParametersFunction.apply(connectionParameters, context),
-                scopesFunction.apply(connectionParameters, context));
+                authorizationUrlFunction.apply(curConnectionParameters, context),
+                clientIdFunction.apply(curConnectionParameters, context),
+                oAuth2AuthorizationExtraQueryParametersFunction.apply(curConnectionParameters, context),
+                scopesFunction.apply(curConnectionParameters, context));
         } catch (Exception e) {
             throw new ConfigurationException(
                 e, ConnectionDefinitionErrorType.GET_OAUTH2_AUTHORIZATION_PARAMETERS);
