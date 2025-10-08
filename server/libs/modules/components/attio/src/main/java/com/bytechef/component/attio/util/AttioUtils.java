@@ -99,7 +99,7 @@ public class AttioUtils {
     }
 
     public static List<Option<String>> getDealStageIdOptions(
-        Parameters inputParameters, Parameters connectionParameters, Map<String, String> stringStringMap, String s,
+        Parameters inputParameters, Parameters connectionParameters, Map<String, String> stringStringMap, String searchText,
         Context context) {
 
         Map<String, List<Object>> stages = context.http(
@@ -144,7 +144,7 @@ public class AttioUtils {
     }
 
     public static List<Option<String>> getTargetActorIdOptions(
-        Parameters inputParameters, Parameters connectionParameters, Map<String, String> stringStringMap, String s,
+        Parameters inputParameters, Parameters connectionParameters, Map<String, String> stringStringMap, String searchText,
         Context context) {
 
         Map<String, List<Object>> actors = context.http(
@@ -171,7 +171,7 @@ public class AttioUtils {
     }
 
     public static List<Option<String>> getTargetObjectOptions(
-        Parameters inputParameters, Parameters connectionParameters, Map<String, String> stringStringMap, String s,
+        Parameters inputParameters, Parameters connectionParameters, Map<String, String> stringStringMap, String searchText,
         Context context) {
 
         Map<String, List<Object>> objects = context.http(http -> http.get("/objects"))
@@ -268,7 +268,7 @@ public class AttioUtils {
     }
 
     public static List<Option<String>> getWorkSpaceMemberIdOptions(
-        Parameters inputParameters, Parameters connectionParameters, Map<String, String> stringStringMap, String s,
+        Parameters inputParameters, Parameters connectionParameters, Map<String, String> stringStringMap, String searchText,
         Context context) {
 
         Map<String, List<Object>> actors = context.http(
